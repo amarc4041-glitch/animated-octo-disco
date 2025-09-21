@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rewards Zone - User</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 font-sans">
+<div class="max-w-xl mx-auto p-4">
+  <h1 class="text-2xl font-bold mb-2">Rewards Zone</h1>
+  <p class="mb-4">Balance: ₹<span id="balance">0</span></p>
+  <button id="claim-btn" class="bg-green-500 text-white px-4 py-2 rounded mb-4">Claim ₹50</button>
+  
+  <h2 class="text-xl font-semibold mb-2">Tasks</h2>
+  <div id="tasks-list"></div>
+</div>
+
+<script>
+let user={balance:0};
+
+// Load tasks from localStorage
+function loadTasks(){
+  const tasks=JSON.parse(localStorage.getItem('tasks')||'[]');
+  const list=document.getElementById('tasks-list');
+  list.innerHTML='';
+  tasks.forEach(t=>{
+    const div=document.createElement('div');
+    div.className='mb-2 p-2 bg-white rounded shadow';
+    div.innerHTML=`${t.name} - <a href="${t.link}" target="_blank" class="text-blue-500">Open</a>`;
+    list.appendChild(div);
+  });
+}
+
+document.getElementById('claim-btn').addEventListener('click',()=>{
+  user.balance+=50;
+  document.getElementById('balance').textContent=user.balance;
+});
+
+// Auto-refresh tasks every 1 sec
+setInterval(loadTasks,1000);
+loadTasks();
+</script>
+</body>
+  </html>
